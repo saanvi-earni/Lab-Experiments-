@@ -1,16 +1,21 @@
 #include<stdio.h>
 int main(){
-    int n,r,rv=0,n1;
-    printf("Enter a number : ");
-    scanf("%d",&n);
-    n1=n;
-    while(n>0){
-        r=n%10;
-        rv=rv*10+r;
-        n=n/10;
+    int ncr(int,int);
+    int fact(int);
+    int n,r,ncrvalue;
+    printf("Enter n and r values");
+    scanf("%d%d",&n,&r);
+    ncrvalue=ncr(n,r);
+    printf("NCR=%d",ncrvalue);
+}
+int fact(int x){
+    int i,fact=1;
+    for(i=1;i<=x;i++){
+        fact*=i;
     }
-    if(n1==n)
-    printf("\nPalindrome Number");
-    else
-    printf("\nNot a Palindrome Number");
+    return(fact);
+}
+int ncr(int n1,int r1){
+    return fact(n1)/(fact(r1)*fact(n1-r1));
+    
 }
